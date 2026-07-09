@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion';
 import { useStory } from '@/hooks/useContent';
 import { SceneShell } from '@/components/layout/SceneShell';
-import { BackgroundLayer } from '@/components/backgrounds/BackgroundLayer';
 import { AnimatedHeading } from '@/components/common/AnimatedHeading';
 import { Reveal } from '@/components/common/Reveal';
 import { Icon } from '@/components/common/Icon';
@@ -13,7 +12,7 @@ export function TimelineScene({ scene }: { scene: SceneConfig }) {
   const origin = frontmatter.origin;
 
   return (
-    <SceneShell mission={scene.mission} title={scene.title} background={<BackgroundLayer name={scene.background} />}>
+    <SceneShell mission={scene.mission} title={scene.title}>
       <div className="timeline-scene">
         <div className="timeline-intro">
           <AnimatedHeading lines={origin.heading} className="section-heading" />

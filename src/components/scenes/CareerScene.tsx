@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion';
 import { useExperience } from '@/hooks/useContent';
 import { SceneShell } from '@/components/layout/SceneShell';
-import { BackgroundLayer } from '@/components/backgrounds/BackgroundLayer';
 import { AnimatedHeading } from '@/components/common/AnimatedHeading';
 import { stagger, revealUp } from '@/core/animation/presets';
 import type { SceneConfig } from '@/types/content';
@@ -11,7 +10,7 @@ export function CareerScene({ scene }: { scene: SceneConfig }) {
   const { heading, companies } = frontmatter;
 
   return (
-    <SceneShell mission={scene.mission} title={scene.title} background={<BackgroundLayer name={scene.background} />}>
+    <SceneShell mission={scene.mission} title={scene.title}>
       <div className="career-scene">
         <AnimatedHeading lines={heading} className="section-heading tight" />
 

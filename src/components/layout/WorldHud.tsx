@@ -11,14 +11,12 @@ import { Icon } from '@/components/common/Icon';
 export function WorldHud() {
   const { scenes } = useConfig();
   const active = useWorldStore((s) => s.activeScene);
-  const progress = useWorldStore((s) => s.progress);
   const scrollToScene = useWorldStore((s) => s.scrollToScene);
   const scene = scenes[active] ?? scenes[0];
-  const pct = Math.round(progress * 100);
 
   return (
     <>
-      <div className="hud hud-topleft">
+      <div className="hud hud-topleft hud-recede">
         <span className="hud-mission">Mission {scene.mission}</span>
         <AnimatePresence mode="wait">
           <motion.span
@@ -32,13 +30,6 @@ export function WorldHud() {
             {scene.title}
           </motion.span>
         </AnimatePresence>
-      </div>
-
-      <div className="hud hud-topright">
-        <span className="hud-pct">{String(pct).padStart(2, '0')}%</span>
-        <span className="hud-progress">
-          <span className="hud-progress-fill" style={{ transform: `scaleX(${progress})` }} />
-        </span>
       </div>
 
       <nav className="hud hud-dots" aria-label="Scenes">

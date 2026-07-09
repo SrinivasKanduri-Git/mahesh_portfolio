@@ -30,9 +30,18 @@ export interface SceneConfig {
   type: string;
   title: string;
   source: string;
-  /** Scene width as a multiple of the viewport, used by the horizontal world. */
+  /** Scene width as a multiple of the viewport (legacy horizontal world; unused in V2). */
   width: number;
+  /** Procedural background layer name (legacy fallback). */
   background: string;
+  /** V2: cinematic backdrop image key (one of the 4 hero images). */
+  backdrop?: string;
+  /** V2: liquid-glass object keys to float in this scene. */
+  glass?: string[];
+  /** V2: engineering/atmospheric overlay image key. */
+  overlay?: string;
+  /** V2: project id for ProjectScene rendering (resolves into projects frontmatter). */
+  projectId?: string;
 }
 
 export interface AssistantCommand {
@@ -128,18 +137,37 @@ export interface Feature {
   icon: string;
 }
 
-export interface ProjectsFrontmatter {
-  docucaine: {
-    tagline: string;
-    features: Feature[];
-    window: {
-      title: string;
-      sidebar: string[];
-      workspace: string;
-      files: string[];
-      assistant: string;
-    };
+export interface ProjectMeta {
+  id: string;
+  name: string;
+  kind: string;
+  role?: string;
+  company?: string;
+  scene?: string;
+}
+
+export interface ProjectDetail {
+  tagline: string;
+  highlights: string[];
+  stack?: string[];
+  metric?: { value: string; label: string };
+  /** Only Docucaine ships the app-window mock. */
+  window?: {
+    title: string;
+    sidebar: string[];
+    workspace: string;
+    files: string[];
+    assistant: string;
   };
+  features?: Feature[];
+}
+
+export interface ProjectsFrontmatter {
+  projects: ProjectMeta[];
+  docucaine: ProjectDetail;
+  lotvue: ProjectDetail;
+  squarebox: ProjectDetail;
+  tsbpass: ProjectDetail;
 }
 
 export interface ArsenalGroup {

@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion';
 import { useStats } from '@/hooks/useContent';
 import { SceneShell } from '@/components/layout/SceneShell';
-import { BackgroundLayer } from '@/components/backgrounds/BackgroundLayer';
 import { AnimatedHeading } from '@/components/common/AnimatedHeading';
 import { Counter } from '@/components/common/Counter';
 import { Icon } from '@/components/common/Icon';
@@ -25,7 +24,7 @@ export function StatScene({ scene }: { scene: SceneConfig }) {
   const { enterpriseHeading, metrics } = frontmatter;
 
   return (
-    <SceneShell mission={scene.mission} title={scene.title} background={<BackgroundLayer name={scene.background} />}>
+    <SceneShell mission={scene.mission} title={scene.title}>
       <div className="stat-scene">
         <AnimatedHeading lines={enterpriseHeading} className="section-heading tight" />
 

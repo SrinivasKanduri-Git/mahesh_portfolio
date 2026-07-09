@@ -9,6 +9,12 @@ projects:
   - { id: tsbpass, name: "TS-bPASS", kind: "Government Platform", company: "Hyno Technologies" }
 docucaine:
   tagline: "The visual workspace for documents."
+  highlights:
+    - "Documents on an infinite canvas — edit, convert, compress, collaborate"
+    - "Built solo across the entire stack: React 19, Node, FastAPI, Postgres, Redis"
+    - "Owns backend, frontend, auth, infra, Docker, workers, and DevOps end to end"
+    - "Companion Chrome extension with AI + voice assistant"
+  metric: { value: "1", label: "engineer, whole stack" }
   features:
     - { label: "Edit PDFs", icon: "pdf" }
     - { label: "Edit Office Files", icon: "doc" }
@@ -22,6 +28,33 @@ docucaine:
     workspace: "My Workspace"
     files: ["Project Plan.pdf", "Design System.pptx", "Research.docx", "Meeting Notes.txt"]
     assistant: "Ask anything about your documents…"
+lotvue:
+  tagline: "Enterprise platform for home builders."
+  highlights:
+    - "Designed the complete Plan Module"
+    - "Automated PDF generation with Google Maps + SVG lot/plan overlays"
+    - "AI features: chat assistant, document analysis, rewriting, image categorization"
+    - "Cut image upload from ~15s to 1–2s; refactored a 10+ year Rails monolith"
+  stack: ["Rails", "PostgreSQL", "LLMs", "Background jobs"]
+  metric: { value: "180+", label: "customer applications shipped" }
+squarebox:
+  tagline: "Real-time WhatsApp marketing at scale."
+  highlights:
+    - "Backend APIs + WebSockets for real-time messaging"
+    - "Meta WhatsApp integrations and 7 WhatsApp / AI bots"
+    - "High-throughput background jobs and large data imports"
+    - "Customer segmentation, Razorpay payments, mailers"
+  stack: ["Node", "WebSockets", "Meta API", "Redis"]
+  metric: { value: "7", label: "WhatsApp bots in production" }
+tsbpass:
+  tagline: "Backend for national-scale government infrastructure."
+  highlights:
+    - "API development and backend architecture for a high-volume platform"
+    - "Database design for government-scale data"
+    - "Performance optimization under public load"
+    - "Production support on a live, citizen-facing system"
+  stack: ["Backend", "Database design", "Performance", "Prod support"]
+  metric: { value: "State", label: "of Telangana, citizen-facing" }
 ---
 
 # Projects

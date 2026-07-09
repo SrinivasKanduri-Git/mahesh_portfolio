@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion';
 import { useContact } from '@/hooks/useContent';
 import { SceneShell } from '@/components/layout/SceneShell';
-import { BackgroundLayer } from '@/components/backgrounds/BackgroundLayer';
 import { AnimatedHeading } from '@/components/common/AnimatedHeading';
 import { Icon } from '@/components/common/Icon';
 import { stagger, revealUp } from '@/core/animation/presets';
@@ -12,7 +11,7 @@ export function ContactScene({ scene }: { scene: SceneConfig }) {
   const { heading, pills } = frontmatter;
 
   return (
-    <SceneShell mission={scene.mission} title={scene.title} background={<BackgroundLayer name={scene.background} />}>
+    <SceneShell mission={scene.mission} title={scene.title}>
       <div className="contact-scene">
         <AnimatedHeading lines={heading} className="section-heading contact-heading" />
 

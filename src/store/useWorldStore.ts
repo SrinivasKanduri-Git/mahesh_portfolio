@@ -11,8 +11,11 @@ interface WorldState {
   booted: boolean;
   /** True when the user prefers reduced motion. */
   reducedMotion: boolean;
+  /** Normalized pointer position (-1..1) for mouse parallax. */
+  pointer: { x: number; y: number };
 
   setProgress: (p: number) => void;
+  setPointer: (x: number, y: number) => void;
   setActiveScene: (i: number) => void;
   setAssistant: (open: boolean) => void;
   toggleAssistant: () => void;
@@ -29,8 +32,10 @@ export const useWorldStore = create<WorldState>((set) => ({
   assistantOpen: false,
   booted: false,
   reducedMotion: false,
+  pointer: { x: 0, y: 0 },
 
   setProgress: (p) => set({ progress: p }),
+  setPointer: (x, y) => set({ pointer: { x, y } }),
   setActiveScene: (i) => set({ activeScene: i }),
   setAssistant: (open) => set({ assistantOpen: open }),
   toggleAssistant: () => set((s) => ({ assistantOpen: !s.assistantOpen })),

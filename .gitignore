@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.playwright-mcp/
+
+# V2 asset build inputs (optimized outputs live in public/assets/)
+assets_src/
+cinematic_portfolio_asset_pack.zip
