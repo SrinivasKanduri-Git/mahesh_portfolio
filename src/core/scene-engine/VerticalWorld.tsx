@@ -27,7 +27,8 @@ export function VerticalWorld({ scenes, renderScene, smooth = true }: Props) {
       // Ignore input inside the assistant palette so its chat scrolls
       // independently instead of moving the page behind it.
       lenis = new Lenis({
-        lerp: 0.1,
+        lerp: 0.07,
+        wheelMultiplier: 0.45,
         smoothWheel: true,
         prevent: (node) => !!node.closest('.palette'),
       });

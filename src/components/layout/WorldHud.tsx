@@ -1,12 +1,11 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useConfig } from '@/hooks/useContent';
 import { useWorldStore } from '@/store/useWorldStore';
-import { Icon } from '@/components/common/Icon';
 
 /**
  * The only "navigation" — no navbar. Top-left names the current mission,
- * top-right shows world progress, bottom hints at travel. Scene dots let the
- * visitor jump without breaking the single-world illusion.
+ * top-right shows world progress. Scene dots let the visitor jump without
+ * breaking the single-world illusion.
  */
 export function WorldHud() {
   const { scenes } = useConfig();
@@ -52,15 +51,6 @@ export function WorldHud() {
           />
         ))}
       </nav>
-
-      <AnimatePresence>
-        {active === 0 && (
-          <motion.div className="hud hud-scrollhint" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <span>Scroll to explore</span>
-            <Icon name="arrow" size={16} className="hint-arrow" />
-          </motion.div>
-        )}
-      </AnimatePresence>
     </>
   );
 }

@@ -4,7 +4,7 @@ import { SceneShell } from '@/components/layout/SceneShell';
 import { BackgroundLayer } from '@/components/backgrounds/BackgroundLayer';
 import { AnimatedHeading } from '@/components/common/AnimatedHeading';
 import { Reveal } from '@/components/common/Reveal';
-import { Icon } from '@/components/common/Icon';
+import { TimelineNodeIcon } from '@/components/common/TimelineNodeIcon';
 import { stagger, revealScale } from '@/core/animation/presets';
 import type { SceneConfig } from '@/types/content';
 
@@ -34,7 +34,7 @@ export function TimelineScene({ scene }: { scene: SceneConfig }) {
             <motion.li key={node.id} className="timeline-node" variants={revealScale}>
               <span className="node-dot" aria-hidden />
               <span className="node-icon">
-                <Icon name={node.icon} size={26} />
+                <TimelineNodeIcon node={node} />
               </span>
               <span className="node-year">{node.year}</span>
               <span className="node-label">{node.label}</span>

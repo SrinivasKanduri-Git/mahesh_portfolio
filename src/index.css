@@ -45,6 +45,19 @@ body {
 
 body {
   overflow-x: hidden;
+  overscroll-behavior: none;
+}
+
+/* Horizontal world: hide native scrollbar — Lenis owns the scroll feel. */
+html.world-horizontal {
+  scrollbar-width: none;
+  overscroll-behavior: none;
+}
+html.world-horizontal::-webkit-scrollbar {
+  display: none;
+}
+html.world-horizontal body {
+  overscroll-behavior: none;
 }
 
 ::selection {
@@ -137,7 +150,7 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: clamp(4rem, 9vh, 7rem) var(--pad) clamp(3rem, 8vh, 6rem);
+  padding: clamp(2.75rem, 6vh, 5rem) var(--pad) clamp(2.25rem, 5vh, 4rem);
   overflow: hidden;
 }
 .scene-panel-vertical .scene-shell {
@@ -195,7 +208,7 @@ body {
   font-size: clamp(2.4rem, 5.5vw, 5rem);
 }
 .section-heading.tight {
-  margin-bottom: clamp(2rem, 5vh, 3.5rem);
+  margin-bottom: clamp(1.25rem, 3vh, 2rem);
 }
 .hero-headline {
   font-size: clamp(2.8rem, 6.4vw, 6.6rem);
@@ -442,11 +455,15 @@ body {
 .hero-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: clamp(2rem, 5vw, 5rem);
+  gap: clamp(1.5rem, 3.5vw, 3rem);
   align-items: center;
 }
+.hero-grid--solo {
+  grid-template-columns: 1fr;
+  max-width: min(640px, 100%);
+}
 .hero-id {
-  margin-top: 2rem;
+  margin-top: 1.35rem;
 }
 .hero-name {
   font-family: var(--font-display);
@@ -472,10 +489,36 @@ body {
   box-shadow: 0 40px 120px rgba(0, 0, 0, 0.55);
   border: 1px solid var(--line);
 }
+.hero-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
 .explorer-svg {
   display: block;
   width: 100%;
   height: auto;
+}
+
+/* Full-bleed scene photos (intro background, etc.) */
+.scene-photo-bg {
+  position: absolute;
+  inset: 0;
+}
+.scene-photo-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% center;
+}
+.scene-photo-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--void) 92%, transparent) 0%, color-mix(in srgb, var(--void) 55%, transparent) 42%, transparent 72%),
+    linear-gradient(180deg, color-mix(in srgb, var(--void) 40%, transparent), transparent 35%, color-mix(in srgb, var(--void) 55%, transparent));
+  pointer-events: none;
 }
 
 /* ============================================================
@@ -484,7 +527,7 @@ body {
 .timeline-scene {
   display: flex;
   flex-direction: column;
-  gap: clamp(2.5rem, 6vh, 4.5rem);
+  gap: clamp(1.25rem, 3vh, 2rem);
 }
 .timeline-rail {
   position: relative;
@@ -494,7 +537,7 @@ body {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
-  gap: 1.5rem;
+  gap: 0.85rem;
 }
 .timeline-line {
   position: absolute;
@@ -531,11 +574,17 @@ body {
   border: 1px solid var(--line);
   background: color-mix(in srgb, var(--surface-raised) 70%, transparent);
   color: var(--accent);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.35rem;
+  overflow: hidden;
+}
+.node-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 .node-year {
   font-family: var(--font-display);
-  font-size: 1.3rem;
+  font-size: 1.15rem;
   font-weight: 600;
 }
 .node-label {
@@ -551,7 +600,7 @@ body {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
-  gap: clamp(1rem, 3vw, 2.5rem);
+  gap: clamp(0.85rem, 2vw, 1.75rem);
 }
 .company-card {
   position: relative;
@@ -1063,26 +1112,7 @@ body {
   box-shadow: 0 0 12px var(--accent);
 }
 .hud-scrollhint {
-  bottom: clamp(1.2rem, 3vh, 2rem);
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-}
-.hint-arrow {
-  color: var(--accent);
-  animation: nudge 1.6s ease-in-out infinite;
-}
-@keyframes nudge {
-  50% {
-    transform: translateX(6px);
-  }
+  display: none;
 }
 
 /* ============================================================

@@ -31,12 +31,16 @@ export function HorizontalWorld({ scenes, renderScene }: Props) {
     const track = trackRef.current;
     if (!pin || !track) return;
 
+    const root = document.documentElement;
+    root.classList.add('world-horizontal');
+
     // `prevent` stops Lenis from consuming wheel/touch input that originates
     // inside the assistant palette, so scrolling the chat never drives the
     // horizontal world behind it.
     const lenis = new Lenis({
-      lerp: 0.09,
-      wheelMultiplier: 1,
+      lerp: 0.055,
+      wheelMultiplier: 0.38,
+      touchMultiplier: 0.85,
       smoothWheel: true,
       prevent: (node) => !!node.closest('.palette'),
     });
@@ -64,7 +68,7 @@ export function HorizontalWorld({ scenes, renderScene }: Props) {
           trigger: pin,
           start: 'top top',
           end: () => `+=${getShift()}`,
-          scrub: 0.6,
+          scrub: 1.15,
           pin: true,
           anticipatePin: 1,
           invalidateOnRefresh: true,
@@ -101,6 +105,7 @@ export function HorizontalWorld({ scenes, renderScene }: Props) {
       gsap.ticker.remove(raf);
       lenis.destroy();
       ctx.revert();
+      root.classList.remove('world-horizontal');
     };
   }, [scenes, setProgress, setActiveScene, registerScrollToScene]);
 

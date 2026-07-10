@@ -16,16 +16,18 @@ intro:
   headline: ["I build", "scalable systems.", "Solve hard problems.", "Ship impact."]
   emphasis: ["scalable", "impact"]
   cta: { label: "About me", target: "origin" }
+  images:
+    background: "/images/intro/hero-bg-dusk-explorer.png"
 origin:
   heading: ["From curiosity", "to code."]
   blurb: "It started with curiosity. It turned into a passion. Now it's my purpose."
   cta: { label: "Story", target: "journey" }
   timeline:
-    - { id: childhood, year: "Childhood", label: "Curious Mind", icon: "sprout" }
-    - { id: first-code, year: "2016", label: "First Line of Code", icon: "code" }
-    - { id: backend, year: "2017", label: "Fell in Love With Backend", icon: "server" }
-    - { id: btech, year: "2019", label: "B.Tech Computer Science", icon: "cap" }
-    - { id: journey, year: "2021", label: "Started My Journey", icon: "rocket" }
+    - { id: childhood, year: "Childhood", label: "Curious Mind", icon: "sprout", image: "/images/origin/origin-icon-childhood.png" }
+    - { id: first-code, year: "2016", label: "First Line of Code", icon: "code", image: "/images/origin/origin-icon-first-code.png" }
+    - { id: backend, year: "2017", label: "Fell in Love With Backend", icon: "server", image: "/images/origin/origin-icon-backend.png" }
+    - { id: btech, year: "2019", label: "B.Tech Computer Science", icon: "cap", image: "/images/origin/origin-icon-btech.png" }
+    - { id: journey, year: "2021", label: "Started My Journey", icon: "rocket", image: "/images/origin/origin-icon-journey.png" }
 ---
 
 # The Story

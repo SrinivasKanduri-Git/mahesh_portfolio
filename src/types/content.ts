@@ -92,11 +92,17 @@ export interface TimelineNode {
   year: string;
   label: string;
   icon: string;
+  image?: string;
 }
 
 export interface StoryFrontmatter {
   boot: { loading: string[]; ready: string; monogram: string; welcome: string; hint: string };
-  intro: { headline: string[]; emphasis: string[]; cta: { label: string; target: string } };
+  intro: {
+    headline: string[];
+    emphasis: string[];
+    cta: { label: string; target: string };
+    images?: { background: string; card?: string };
+  };
   origin: {
     heading: string[];
     blurb: string;

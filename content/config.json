@@ -59,15 +59,15 @@
 
   "scenes": [
     { "id": "boot",        "order": 0, "mission": "01", "type": "BootScene",     "title": "Boot Sequence",         "source": "story.md#boot",        "width": 1.0, "background": "dusk-horizon" },
-    { "id": "intro",       "order": 1, "mission": "02", "type": "HeroScene",     "title": "Introduction",          "source": "story.md#intro",       "width": 1.3, "background": "dusk-explorer" },
-    { "id": "origin",      "order": 2, "mission": "03", "type": "TimelineScene", "title": "Origin",                "source": "story.md#origin",      "width": 1.6, "background": "blueprint" },
-    { "id": "journey",     "order": 3, "mission": "04", "type": "CareerScene",   "title": "Career Journey",        "source": "experience.md",        "width": 1.8, "background": "rail" },
-    { "id": "enterprise",  "order": 4, "mission": "05", "type": "StatScene",     "title": "Enterprise Engineering","source": "stats.md",             "width": 1.6, "background": "isometric-city" },
-    { "id": "docucaine",   "order": 5, "mission": "06", "type": "ProjectScene",  "title": "Docucaine",             "source": "projects.md#docucaine","width": 1.8, "background": "infinite-canvas" },
-    { "id": "impact",      "order": 6, "mission": "07", "type": "ImpactScene",   "title": "Engineering Impact",    "source": "stats.md#impact",      "width": 1.6, "background": "world-map" },
-    { "id": "arsenal",     "order": 7, "mission": "08", "type": "TechScene",     "title": "Technology",            "source": "skills.md",            "width": 1.5, "background": "constellation" },
-    { "id": "philosophy",  "order": 8, "mission": "09", "type": "QuoteScene",    "title": "Philosophy",            "source": "philosophy.md",        "width": 1.4, "background": "wavefield" },
-    { "id": "contact",     "order": 9, "mission": "10", "type": "ContactScene",  "title": "Contact",               "source": "contact.md",           "width": 1.2, "background": "signal-pulse" }
+    { "id": "intro",       "order": 1, "mission": "02", "type": "HeroScene",     "title": "Introduction",          "source": "story.md#intro",       "width": 1.15, "background": "dusk-explorer" },
+    { "id": "origin",      "order": 2, "mission": "03", "type": "TimelineScene", "title": "Origin",                "source": "story.md#origin",      "width": 1.25, "background": "blueprint" },
+    { "id": "journey",     "order": 3, "mission": "04", "type": "CareerScene",   "title": "Career Journey",        "source": "experience.md",        "width": 1.35, "background": "rail" },
+    { "id": "enterprise",  "order": 4, "mission": "05", "type": "StatScene",     "title": "Enterprise Engineering","source": "stats.md",             "width": 1.25, "background": "isometric-city" },
+    { "id": "docucaine",   "order": 5, "mission": "06", "type": "ProjectScene",  "title": "Docucaine",             "source": "projects.md#docucaine","width": 1.35, "background": "infinite-canvas" },
+    { "id": "impact",      "order": 6, "mission": "07", "type": "ImpactScene",   "title": "Engineering Impact",    "source": "stats.md#impact",      "width": 1.25, "background": "world-map" },
+    { "id": "arsenal",     "order": 7, "mission": "08", "type": "TechScene",     "title": "Technology",            "source": "skills.md",            "width": 1.15, "background": "constellation" },
+    { "id": "philosophy",  "order": 8, "mission": "09", "type": "QuoteScene",    "title": "Philosophy",            "source": "philosophy.md",        "width": 1.1, "background": "wavefield" },
+    { "id": "contact",     "order": 9, "mission": "10", "type": "ContactScene",  "title": "Contact",               "source": "contact.md",           "width": 1.0, "background": "signal-pulse" }
   ],
 
   "assistant": {
